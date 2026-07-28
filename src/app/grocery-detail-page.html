@@ -1,0 +1,47 @@
+<section class="detail-panel routed-panel" aria-label="Grocery details">
+  @if (item(); as grocery) {
+    <div class="detail-toolbar">
+      <a class="icon-button mobile-back" routerLink="/" aria-label="Back to grocery list">←</a>
+      <span class="status-pill" [attr.data-status]="grocery.status">{{ grocery.status }}</span>
+      <div>
+        <button class="icon-button" type="button" aria-label="Print item">⌁</button>
+        <button class="icon-button" type="button" aria-label="More item actions">⋮</button>
+      </div>
+    </div>
+
+    <div class="detail-content">
+      <div class="detail-hero" [style.background]="grocery.color">
+        <span aria-hidden="true">{{ grocery.emoji }}</span>
+      </div>
+      <p class="eyebrow">{{ grocery.category }}</p>
+      <h1>{{ grocery.name }}</h1>
+      <p class="detail-quantity">{{ grocery.quantity }}</p>
+
+      <div class="detail-meta">
+        <div>
+          <span>Store</span>
+          <strong>{{ grocery.store }}</strong>
+        </div>
+        <div>
+          <span>Added by</span>
+          <strong>Alex Lee</strong>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <span>Note</span>
+        <p>{{ grocery.note }}</p>
+      </div>
+
+      <button class="primary-action" type="button" (click)="store.togglePurchased(grocery.id)">
+        {{ grocery.status === 'Purchased' ? 'Move back to list' : 'Mark as purchased' }}
+      </button>
+    </div>
+  } @else {
+    <div class="not-found">
+      <p class="eyebrow">Item not found</p>
+      <h1>This grocery is no longer on the list.</h1>
+      <a routerLink="/">Back to groceries</a>
+    </div>
+  }
+</section>

@@ -1,0 +1,186 @@
+<header class="topbar">
+  <a class="brand" routerLink="/" aria-label="Pantry inbox home">
+    <span class="brand-mark" aria-hidden="true">P</span>
+    <span>Pantry</span>
+  </a>
+
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
+    </svg>
+    <span class="sr-only">Search groceries</span>
+    <input
+      type="search"
+      placeholder="Search groceries"
+      [ngModel]="store.searchQuery()"
+      (ngModelChange)="store.searchQuery.set($event)"
+    />
+  </label>
+
+  <div class="topbar-actions">
+    <button class="icon-button" type="button" aria-label="Help">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9.1 9a3 3 0 1 1 5.3 1.9c-1.3 1.4-2.4 1.8-2.4 3.1m0 4h.01" />
+        <circle cx="12" cy="12" r="9" />
+      </svg>
+    </button>
+    <button
+      class="avatar-button"
+      type="button"
+      (click)="openSettings()"
+      aria-label="Open profile settings"
+    >
+      AL
+    </button>
+  </div>
+</header>
+
+<main class="app-shell" [class.compact]="store.compactRows()">
+  <aside class="sidebar" aria-label="Grocery navigation">
+    <button class="compose-button" type="button">
+      <span aria-hidden="true">＋</span>
+      Add item
+    </button>
+
+    <nav class="nav-list">
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="store.activeFilter() === 'All'"
+        (click)="store.setFilter('All')"
+      >
+        <span aria-hidden="true">☰</span>
+        <span>All groceries</span>
+        <strong>{{ store.groceries().length }}</strong>
+      </button>
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="store.activeFilter() === 'To buy'"
+        (click)="store.setFilter('To buy')"
+      >
+        <span aria-hidden="true">○</span>
+        <span>To buy</span>
+        <strong>{{ store.openCount() }}</strong>
+      </button>
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="store.activeFilter() === 'In cart'"
+        (click)="store.setFilter('In cart')"
+      >
+        <span aria-hidden="true">◐</span>
+        <span>In cart</span>
+      </button>
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="store.activeFilter() === 'Purchased'"
+        (click)="store.setFilter('Purchased')"
+      >
+        <span aria-hidden="true">✓</span>
+        <span>Purchased</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-section">
+      <p>Stores</p>
+      <a href="#"><span class="store-dot green"></span>Green Market</a>
+      <a href="#"><span class="store-dot orange"></span>Farmers Market</a>
+      <a href="#"><span class="store-dot blue"></span>Corner shops</a>
+    </div>
+
+    <div class="storage-card">
+      <span class="storage-icon" aria-hidden="true">♻</span>
+      <div>
+        <strong>Waste less</strong>
+        <p>{{ store.openCount() }} items planned this week</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="route-content">
+    <router-outlet />
+  </div>
+</main>
+
+@if (settingsOpen()) {
+  <button
+    class="drawer-backdrop"
+    type="button"
+    aria-label="Close profile settings"
+    (click)="closeSettings()"
+  ></button>
+
+  <aside class="settings-drawer" aria-label="Profile settings">
+    <div class="drawer-heading">
+      <div>
+        <p class="eyebrow">Account</p>
+        <h2>Profile settings</h2>
+      </div>
+      <button
+        class="icon-button"
+        type="button"
+        aria-label="Close profile settings"
+        (click)="closeSettings()"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="profile-summary">
+      <span class="profile-avatar">AL</span>
+      <div>
+        <strong>Alex Lee</strong>
+        <p>alex&#64;pantry.test</p>
+      </div>
+      <button type="button">Edit</button>
+    </div>
+
+    <div class="settings-group">
+      <h3>List preferences</h3>
+      <label class="setting-row">
+        <span>
+          <strong>Compact rows</strong>
+          <small>Show more groceries at once</small>
+        </span>
+        <input
+          type="checkbox"
+          role="switch"
+          [ngModel]="store.compactRows()"
+          (ngModelChange)="store.compactRows.set($event)"
+        />
+      </label>
+      <label class="setting-row">
+        <span>
+          <strong>Show purchased</strong>
+          <small>Keep completed items in the list</small>
+        </span>
+        <input
+          type="checkbox"
+          role="switch"
+          [ngModel]="store.showPurchased()"
+          (ngModelChange)="store.showPurchased.set($event)"
+        />
+      </label>
+    </div>
+
+    <div class="settings-group">
+      <h3>Notifications</h3>
+      <label class="setting-row">
+        <span>
+          <strong>Weekly email digest</strong>
+          <small>Receive a Sunday shopping summary</small>
+        </span>
+        <input
+          type="checkbox"
+          role="switch"
+          [ngModel]="store.emailDigest()"
+          (ngModelChange)="store.emailDigest.set($event)"
+        />
+      </label>
+    </div>
+
+    <button class="sign-out-button" type="button">Sign out</button>
+  </aside>
+}

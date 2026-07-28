@@ -1,0 +1,84 @@
+<section class="list-panel routed-panel" aria-label="Grocery list">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">Shared list</p>
+      <h1>Weekly groceries</h1>
+    </div>
+    <button class="icon-button" type="button" aria-label="More list actions">•••</button>
+  </div>
+
+  <div class="list-toolbar">
+    <label class="select-all">
+      <input type="checkbox" />
+      <span class="sr-only">Select all groceries</span>
+    </label>
+    <span>{{ store.filteredGroceries().length }} items</span>
+    <span class="swipe-hint">Swipe right to archive · left to delete</span>
+    <button type="button" aria-label="Refresh grocery list">↻</button>
+    <button type="button" aria-label="List options">⋮</button>
+  </div>
+
+  <div class="grocery-list">
+    @for (item of store.filteredGroceries(); track item.id) {
+      <div class="swipe-row">
+        <div class="swipe-action archive-action">
+          <button
+            type="button"
+            (click)="archive(item.id, $event)"
+            [attr.aria-label]="'Archive ' + item.name"
+          >
+            <span aria-hidden="true">⇩</span>
+            Archive
+          </button>
+        </div>
+        <div class="swipe-action delete-action">
+          <button
+            type="button"
+            (click)="delete(item.id, $event)"
+            [attr.aria-label]="'Delete ' + item.name"
+          >
+            <span aria-hidden="true">⌫</span>
+            Delete
+          </button>
+        </div>
+
+        <article
+          class="grocery-row"
+          [class.purchased]="item.status === 'Purchased'"
+          [style.transform]="'translateX(' + (swipeOffsets()[item.id] ?? 0) + 'px)'"
+          (click)="openItem(item.id)"
+          (keydown.enter)="openItem(item.id)"
+          (pointerdown)="onPointerDown(item.id, $event)"
+          (pointermove)="onPointerMove(item.id, $event)"
+          (pointerup)="onPointerUp(item.id, $event)"
+          (pointercancel)="onPointerCancel(item.id)"
+          tabindex="0"
+        >
+          <input
+            type="checkbox"
+            [checked]="item.status === 'Purchased'"
+            (click)="$event.stopPropagation()"
+            [attr.aria-label]="'Select ' + item.name"
+          />
+          <span class="food-icon" [style.background]="item.color" aria-hidden="true">{{
+            item.emoji
+          }}</span>
+          <div class="row-copy">
+            <div class="row-title">
+              <strong>{{ item.name }}</strong>
+              <span>{{ item.quantity }}</span>
+            </div>
+            <p>{{ item.note }}</p>
+          </div>
+          <span class="row-time">{{ item.updatedAt }}</span>
+        </article>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <span aria-hidden="true">🔎</span>
+        <h2>No groceries found</h2>
+        <p>Try another search or filter.</p>
+      </div>
+    }
+  </div>
+</section>
